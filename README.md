@@ -145,4 +145,6 @@ Contributions, bug reports, and feature suggestions are welcome!
 * **Supabase Swift SDK:** [github.com/supabase/supabase-swift](https://github.com/supabase/supabase-swift)
 * **SwiftUI Documentation:** [developer.apple.com/documentation/swiftui](https://developer.apple.com/documentation/swiftui)
 
+---
+
 Made by [k1iff](https://github.com/k1iff)
