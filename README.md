@@ -1,228 +1,148 @@
-# Wander - iOS 🗺️
+# Wander - iOS
 
-[![Swift](https://img.shields.io/badge/Swift-5.9%2B-orange.svg?style=flat&logo=swift)](https://developer.apple.com/swift/)
-[![SwiftUI](https://img.shields.io/badge/SwiftUI-3.0-blue.svg?style=flat&logo=swift)](https://developer.apple.com/xcode/swiftui/)
-[![Supabase](https://img.shields.io/badge/Supabase-Connected-green.svg?style=flat&logo=supabase)](https://supabase.com/)
-[![Xcode](https://img.shields.io/badge/Xcode-15%2B-blue.svg?style=flat&logo=xcode)](https://developer.apple.com/xcode/)
-[![Platform](https://img.shields.io/badge/Platform-iOS%2017%2B-lightgrey.svg?style=flat&logo=apple)](https://www.apple.com/ios/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+A native iOS travel discovery and itinerary planning application built with SwiftUI and Supabase that helps travelers explore destinations, filter curated experiences, and organize day-by-day trip schedules.
 
-A modern Swift-based mobile application crafted with SwiftUI and Supabase to discover, explore, and plan travel itineraries across breathtaking destinations in the Philippines.
----
+![Platform](https://img.shields.io/badge/Platform-iOS%2016.0%2B-blue?logo=apple)
+![Swift](https://img.shields.io/badge/Swift-5.9-orange?logo=swift)
+![Framework](https://img.shields.io/badge/Framework-SwiftUI-007AFF?logo=swift)
+![Backend](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase)
+![IDE](https://img.shields.io/badge/Xcode-15.0%2B-147EFB?logo=xcode)
 
-## 1. Key Features
+## Features
 
-- **User Authentication & Session Management:**
-  - Secure account registration with full name, birthdate, sex, location, email, and password via Supabase Auth (`CreateAcctPage`).
-  - Streamlined login with credentials verification, session persistence, and real-time auth state listener (`LogInPage`, `ContentView`).
-  - Seamless logout with user confirmation alert dialog (`ProfilePage`).
+* **Destination Discovery & Filtering:** Browse curated travel spots via `ExplorePage` and refine recommendations by experience category using reusable `FilterExperience` chips and `SpotCard` previews.
+* **Detailed Destination Guides:** Inspect rich destination overviews, highlights, and travel details on `DestinationPage`.
+* **Day-by-Day Itinerary Builder:** Organize multi-day travel schedules cleanly using structured `DayHeader` dividers and `ItineraryCard` entries on `ItineraryPage`.
+* **Cloud Authentication & Sync:** Supports user registration (`CreateAcctPage`), login (`LogInPage`), and backend session management powered by `SupabaseManager`.
+* **User Profile & Travel Settings:** Manage personal traveler profiles (`ProfilePage`, `ProfileDetailRow`) and customize trip and app preferences (`SettingPage`, `TravelSettingsCard`, `AppPreferencesCard`).
+* **Tabbed App Navigation:** Provides smooth switching between Explore, Itinerary, Profile, and Settings through `TabViewNavigation`.
 
-- **Destination Discovery & Experience Filtering:**
-  - Dynamic destination catalog fetched in real-time from Supabase database (`ExplorePage`).
-  - Visual cards with destination imagery, title, and location overview (`SpotCard`).
-  - Experience filter modal drawer supporting categories including *Culture & Heritage*, *Nature & Outdoors*, *Foods & Drink*, *Nightlife*, *Arts & Entertainment*, and *Wellness* (`FilterExperience`).
+## How it Works
 
-- **Rich Destination Details & Interactive Maps:**
-  - Comprehensive view showcasing location historical background and operating schedules (`DestinationPage`).
-  - Embedded interactive MapKit view featuring coordinate markers for destination geography (`Map`, `Marker`).
-  - Toggleable bookmarking and action button to save or remove locations from trips.
+Wander follows a modular **component-driven SwiftUI architecture** backed by **Supabase**:
 
-- **Trip Itinerary Planning:**
-  - Day-by-day scheduled itinerary dashboard organized with date headers (`DayHeader`).
-  - Time-slotted attraction cards presenting thumbnail previews, spot names, and city tags (`ItineraryCard`).
+1. **App Launch & Authentication:** `WanderApp` initializes the root interface (`SplashScreenView` / `ContentView`) and connects to the backend via `SupabaseManager`. Unauthenticated users register through `CreateAcctPage` or sign in via `LogInPage`.
+2. **Explore & Destination Flow:** Inside `MainPage` and `ExplorePage`, users browse destinations rendered with `SpotCard` and filter results dynamically with `FilterExperience`. Selecting a spot navigates to `DestinationPage`.
+3. **Itinerary & Profile Management:** `TabViewNavigation` coordinates navigation across `ItineraryPage` (displaying `DayHeader` and `ItineraryCard` items), `ProfilePage`, and `SettingPage`.
 
-- **User Profile & Account Insights:**
-  - Visual profile dashboard displaying user badge, explorer title, and detailed info rows (`ProfileDetailRow`).
-  - Profile retrieval from Supabase `profiles` table matching authenticated UUIDs (`ProfilePage`).
+## Tech Stack
 
-- **Personalization & Travel Settings:**
-  - System-wide Dark Mode and Light Mode switching with `@AppStorage` persistence (`WanderApp`, `SettingPage`).
-  - Preference toggles for Push Notifications and Location Services (`AppPreferencesCard`).
-  - Travel customization for Distance Units (Imperial / Metric) and Default Currency (`PHP`, `USD`, `EUR`, `GBP`, `AUD`) (`TravelSettingsCard`).
+* **Language:** Swift 5
+* **UI Framework:** SwiftUI
+* **Backend & Auth:** Supabase (`supabase-swift` via Swift Package Manager)
+* **Package Manager:** Swift Package Manager (`Package.resolved`)
+* **IDE & Build System:** Xcode (`Wander.xcodeproj`)
 
-- **Interactive UI & Fluid Launch:**
-  - Animated branded splash screen with smooth logo scaling, opacity transitions, and automatic dismissal (`SplashScreenView`).
-  - Native bottom tab bar navigation bridging Explore, My Itinerary, and Settings (`TabViewNavigation`).
+## Project Structure
 
----
+```text
+Wander_iOS/
+├── Wander.xcodeproj/                   # Xcode project configuration & SwiftPM dependencies
+└── Wander/
+    ├── App/
+    │   ├── WanderApp.swift             # Primary SwiftUI @main app entry point
+    │   ├── MyApp.swift                 # App configuration & environment setup
+    │   └── SupabaseManager.swift         # Singleton Supabase client initialization
+    ├── Assets.xcassets/                # AppIcon, AccentColor, splash & brand imagery
+    ├── Components/
+    │   ├── AppPreferencesCard.swift    # Reusable UI card for app-level settings
+    │   ├── DayHeader.swift             # Section header component for itinerary days
+    │   ├── FilterExperience.swift      # Interactive category filter pill/selector
+    │   ├── ItineraryCard.swift         # Scheduled activity/stop card component
+    │   ├── ProfileDetailRow.swift      # Formatted user profile attribute row
+    │   ├── SpotCard.swift              # Destination preview card for Explore feeds
+    │   └── TravelSettingsCard.swift    # Reusable UI card for travel preferences
+    ├── Navigation/
+    │   └── TabViewNavigation.swift     # Bottom tab bar navigation controller
+    ├── Views/
+    │   ├── Auth/
+    │   │   ├── CreateAcctPage.swift    # New user registration screen
+    │   │   └── LogInPage.swift         # Existing user authentication screen
+    │   ├── Explore/
+    │   │   ├── DestinationPage.swift   # Full destination detail view
+    │   │   └── ExplorePage.swift       # Destination discovery & filter feed
+    │   ├── Itinerary/
+    │   │   └── ItineraryPage.swift     # Day-by-day trip schedule view
+    │   ├── Main/
+    │   │   └── MainPage.swift          # Authenticated root container view
+    │   ├── Profile/
+    │   │   └── ProfilePage.swift       # Traveler profile & account overview
+    │   ├── Settings/
+    │   │   └── SettingPage.swift       # App and travel preferences screen
+    │   └── Splash/
+    │       └── SplashScreenView.swift  # Branded launch splash screen
+    ├── ContentView.swift               # Root navigation & session state router
+    └── README.md
+```
 
-## 2. Tech Stack
-
-| Category | Technology / Library | Version / Requirement | Description |
-| :--- | :--- | :--- | :--- |
-| **Frontend / Native UI** | Swift | `5.9+` | Primary programming language |
-| **Frontend / Native UI** | SwiftUI | `3.0` (iOS 17+) | Declarative user interface framework |
-| **Frontend / Native UI** | MapKit | System Framework | Interactive destination mapping and marker rendering |
-| **Backend / API** | Supabase Swift SDK (`supabase-swift`) | `2.55.3` (>= `2.5.1`) | Backend-as-a-Service Swift client for Auth and Data |
-| **Backend / API** | Swift Concurrency Extras (`swift-concurrency-extras`) | `1.4.1` | Concurrency and async primitives for Swift |
-| **Backend / API** | Swift HTTP Types (`swift-http-types`) | `1.8.0` | Standard HTTP types and structures |
-| **Backend / API** | Swift Clocks (`swift-clocks`) | `1.1.1` | Clock scheduling utilities for asynchronous tasks |
-| **Database & Auth** | Supabase Auth (GoTrue) | Built into SDK | User registration, authentication, and session handling |
-| **Database & Auth** | Supabase Database (PostgreSQL) | Managed Cloud | Relational database (`destinations`, `profiles` tables) |
-| **Database & Auth** | Apple Swift Crypto (`swift-crypto`) | `4.5.2` | Cryptographic operations and token validations |
-| **Database & Auth** | Apple Swift ASN.1 (`swift-asn1`) | `1.7.3` | ASN.1 parser used for cryptographic payloads |
-| **Hosting & Tools** | Xcode | `15.0+` | Apple Integrated Development Environment |
-| **Hosting & Tools** | Swift Package Manager (SPM) | Swift 5.9+ | Native dependency management |
-| **Hosting & Tools** | macOS | `13.0+` (Ventura or later) | Development operating system requirement |
-
----
-
-## 3. Getting Started
+## Getting Started
 
 ### Prerequisites
 
-Ensure you have the following installed on your machine:
-- **macOS:** version `13.0` (Ventura) or later
-- **Xcode:** version `15.0` or later
-- **Swift:** version `5.9` or later
-- **Active Supabase Account:** for backend database and authentication
+* **macOS** 13.0 (Ventura) or later
+* **Xcode** 15.0 or later
+* **iOS Simulator** or physical iPhone running **iOS 16.0+**
+* Active **Supabase** project URL and anon public API key (configured in `SupabaseManager.swift`)
 
-### Clone the Repository
+### Installation
 
-Clone the project from GitHub and navigate into the workspace directory:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/k1iff/wander_ios.git
+   cd wander_ios
+   ```
 
-```bash
-git clone https://github.com/K1iff/WanderiOS.git
-cd WanderiOS
-```
-
-### Dependency Installation
-
-Dependencies are managed through Swift Package Manager (SPM) embedded within the Xcode project:
-
-1. Open `Wander.xcodeproj` in Xcode:
+2. **Open the project in Xcode:**
    ```bash
    open Wander.xcodeproj
    ```
-2. Xcode will automatically resolve and download the required Swift packages defined in `Package.resolved` (including `supabase-swift`).
-3. To manually resolve or update packages via terminal or Xcode:
-   - In Xcode: Navigate to **File** > **Packages** > **Resolve Package Versions**.
-   - Via command line:
-     ```bash
-     xcodebuild -resolvePackageDependencies -project Wander.xcodeproj
-     ```
 
-### Local Server & Simulator Startup
+3. **Resolve Swift Package dependencies:**
+   * Allow Xcode to automatically resolve `supabase-swift` packages listed in `Package.resolved` (or select **File > Packages > Resolve Package Versions**).
 
-1. Launch Xcode and open `Wander.xcodeproj`.
-2. Select your target simulator (e.g., **iPhone 15 Pro** or **iPhone 16**) from the scheme dropdown at the top.
-3. Press `Cmd + R` or click the **Play** (Run) button to build and run the application in the iOS Simulator.
+4. **Configure Supabase credentials:**
+   * Open `Wander/App/SupabaseManager.swift` and verify your Supabase project URL and public anon key are set.
 
----
+5. **Build and run:**
+   * Select an iOS Simulator (e.g., **iPhone 15 Pro**) and press `Cmd + R` to launch the app.
 
-## 4. Project Structure
+## Usage Examples
 
-```
-WanderiOS/
-├── README.md                                 # Project documentation
-├── Wander.xcodeproj/                         # Xcode project configuration
-│   ├── project.pbxproj                       # Build settings, targets, and file references
-│   └── project.xcworkspace/
-│       ├── contents.xcworkspacedata          # Workspace configuration
-│       └── xcshareddata/
-│           └── swiftpm/
-│               └── Package.resolved          # SPM pinned package dependencies
-└── Wander/                                   # Application source code
-    ├── ContentView.swift                     # Root view coordinator (splash, auth & main flow)
-    ├── App/                                  # App lifecycle & service configurations
-    │   ├── MyApp.swift                       # Navigation flow handler based on login state
-    │   ├── SupabaseManager.swift             # Supabase client initialization
-    │   └── WanderApp.swift                   # Main app entry point (@main)
-    ├── Assets.xcassets/                      # Graphic assets, icons, and colors
-    │   ├── AccentColor.colorset              # System accent color definitions
-    │   ├── AppIcon.appiconset                # Application icons
-    │   ├── bg4.imageset                      # Login background artwork
-    │   └── wander.imageset                   # Wander brand logo assets
-    ├── Components/                           # Modular reusable UI components
-    │   ├── AppPreferencesCard.swift          # Toggle setting card (notifications, dark mode)
-    │   ├── DayHeader.swift                   # Date and day header component for itinerary
-    │   ├── FilterExperience.swift            # Experience filter toggle button
-    │   ├── ItineraryCard.swift               # Time-stamped travel destination card
-    │   ├── ProfileDetailRow.swift            # Key-value row with SF Symbol icon
-    │   ├── SpotCard.swift                    # Destination image card with bookmark button
-    │   └── TravelSettingsCard.swift          # Picker settings for distance units and currency
-    ├── Navigation/                           # Navigation scaffolding
-    │   └── TabViewNavigation.swift           # Main bottom TabView (Explore, Itinerary, Settings)
-    └── Views/                                # Screen views grouped by feature module
-        ├── Auth/                             # Authentication views
-        │   ├── CreateAcctPage.swift          # Account registration form and profile creation
-        │   └── LogInPage.swift               # Login screen with credentials form
-        ├── Explore/                          # Destination discovery views
-        │   ├── DestinationPage.swift         # Destination detail page with MapKit map
-        │   └── ExplorePage.swift             # Destination feed with category filter sheet
-        ├── Itinerary/                        # Travel schedule views
-        │   └── ItineraryPage.swift           # Multi-day itinerary schedule view
-        ├── Main/                             # Main logged-in dashboard
-        │   └── MainPage.swift                # Main wrapper view hosting TabView and profile link
-        ├── Profile/                          # User account profile
-        │   └── ProfilePage.swift             # User profile screen, stats, and sign-out action
-        ├── Settings/                         # Application settings
-        │   └── SettingPage.swift             # Settings dashboard (app preferences & travel options)
-        └── Splash/                           # Onboarding and launch views
-            └── SplashScreenView.swift        # Animated launch screen view
-```
+### Exploring Destinations
 
----
+1. Launch **Wander** and sign in on `LogInPage` (or create an account via `CreateAcctPage`).
+2. On the **Explore** tab (`ExplorePage`), tap experience tags in `FilterExperience` to narrow down spots.
+3. Tap any `SpotCard` to open `DestinationPage` and review location details.
 
-## 5. Scripts & Testing
+### Managing Your Trip Itinerary
 
-Execute these terminal commands from the repository root for development, build, formatting, and testing workflows:
+1. Switch to the **Itinerary** tab (`ItineraryPage`) using `TabViewNavigation`.
+2. View your scheduled activities grouped under each `DayHeader` and inspect stop details in each `ItineraryCard`.
 
-### Resolve Dependencies
-```bash
-xcodebuild -resolvePackageDependencies -project Wander.xcodeproj
-```
+## How to Contribute
 
-### Build for Development (Simulator)
-```bash
-xcodebuild build \
-  -project Wander.xcodeproj \
-  -scheme Wander \
-  -destination 'generic/platform=iOS Simulator' \
-  CODE_SIGNING_ALLOWED=NO
-```
+Contributions, bug reports, and feature suggestions are welcome!
 
-### Build for Release / Archiving
-```bash
-xcodebuild archive \
-  -project Wander.xcodeproj \
-  -scheme Wander \
-  -archivePath ./build/Wander.xcarchive \
-  CODE_SIGNING_ALLOWED=NO
-```
+1. **Fork** the repository (`https://github.com/k1iff/wander_ios`).
+2. **Create a new feature branch:**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+3. **Commit your changes** with clear, descriptive messages:
+   ```bash
+   git commit -m "Add: description of your feature or fix"
+   ```
+4. **Push to your branch:**
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+5. Open a **Pull Request** detailing your changes and any UI or Supabase schema updates.
 
-### Run Tests
-```bash
-xcodebuild test \
-  -project Wander.xcodeproj \
-  -scheme Wander \
-  -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=latest'
-```
+## Important Links
 
-### Linting & Formatting (Optional Tooling)
-```bash
-# If SwiftLint is installed (brew install swiftlint)
-swiftlint lint --path Wander
+* **Repository:** [github.com/k1iff/wander_ios](https://github.com/k1iff/wander_ios)
+* **Issue Tracker:** [github.com/k1iff/wander_ios/issues](https://github.com/k1iff/wander_ios/issues)
+* **Supabase Swift SDK:** [github.com/supabase/supabase-swift](https://github.com/supabase/supabase-swift)
+* **SwiftUI Documentation:** [developer.apple.com/documentation/swiftui](https://developer.apple.com/documentation/swiftui)
 
-# If swift-format is installed (brew install swift-format)
-swift-format lint --recursive Wander
-```
-
-### Clean Build Folder
-```bash
-xcodebuild clean -project Wander.xcodeproj -scheme Wander
-```
-
----
-
-### Maintainer & Contact
-- **Creator / Maintainer:** [Ryzel Realon (K1iff)](https://github.com/K1iff)
-- **Repository:** [https://github.com/K1iff/WanderiOS](https://github.com/K1iff/WanderiOS)
-- **Issue Tracker:** [https://github.com/K1iff/WanderiOS/issues](https://github.com/K1iff/WanderiOS/issues)
-- **Supabase Documentation:** [https://supabase.com/docs](https://supabase.com/docs)
-
----
-
-> Built with ❤️ by [K1iff](https://github.com/K1iff)
->
-> ⭐ [Star this repo](https://github.com/K1iff/WanderiOS) &nbsp;|&nbsp; 👍 [Like this project](https://github.com/K1iff/WanderiOS) &nbsp;|&nbsp; 🐛 [Report an issue](https://github.com/K1iff/WanderiOS/issues)
+Made by [k1iff](https://github.com/k1iff)
